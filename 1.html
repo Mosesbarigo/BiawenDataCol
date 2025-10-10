@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" />
+  
+ <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> 
+ 
+  
+<title>Moses Barigo Data Collection Tool</title>
+<!-- Include jsPDF library for PDF export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+  }
+ h2 {
+    text-align: center;
+    font-family: Arial;
+    font-size: 35px;
+    color: white;
+    /* Add text shadow: horizontal offset, vertical offset, blur radius, color */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+     
+}
+  
+  h3{
+    background-color: grey;
+    height: 50px;
+    color: gold;
+    text-align: center;
+    border-radius: 10px;
+    line-height: 50px;
+
+  }
+  
+  
+  
+  form {
+    max-width: 700px;
+    margin: auto;
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+    color: blue;
+
+  }
+input[type="text"] {
+  width: 300px; /* your standard width */
+  padding: 8px 12px; /* optional padding */
+  font-size: 14px; /* optional font size */
+  box-sizing: border-box;
+  border: 1px solid #ccc; /* optional border */
+  border-radius: 4px; /* optional rounding */
+  margin-left: 10px; /* optional margin if needed */
+}
+  
+  
+ label {
+  display: inline-block;      /* Make labels behave like block elements for width */
+  width: 150px;               /* Set your fixed width */
+  text-align: right;          /* Optional: align text to the right for neatness */
+  margin-right: 10px;         /* Optional: spacing between label and input */
+} 
+  
+
+  
+  button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+  }
+  .button-group {
+    text-align: center;
+    margin-top: 20px;
+  }
+  /* Container for side-by-side inputs */
+  .row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+  .column {
+    flex: 1;
+  }
+  /* Label and input grouping for compact layout */
+  .field-group {
+    margin-bottom: 4px;
+  }
+    
+  
+
+  
+    
+#function {
+  position: relative;
+  padding: 8px;
+  border-radius: 0px;
+  border: 0px solid blue;
+  background-image: 
+  /* Light grey overlay in front of the image */
+  linear-gradient(rgba(128, 128, 128, 0.5), rgba(128, 128, 128, 0.5)),
+  /* Gradient from left to center transparent (grey) */
+  linear-gradient(to right, rgba(128, 128, 128, 0.6) 0%, rgba(128, 128, 128, 0) 50%, rgba(128, 128, 128, 0) 50%, rgba(128, 128, 128, 0.6) 100%),
+  /* Gradient from right to center transparent (grey) */
+  linear-gradient(to left, rgba(128, 128, 128, 0.6) 0%, rgba(128, 128, 128, 0) 50%, rgba(128, 128, 128, 0) 50%, rgba(128, 128, 128, 0.6) 100%),
+  /* Background image */
+    url('Images/Header.jfif');
+
+  background-size: cover, cover, cover, cover;
+  background-position: center, center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+
+  /* Optional: add backdrop-filter for additional blur effect */
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+}
+
+  
+
+    
+  #assessmentForm {
+  background-image: url('Images/Header.jfif'); /* Replace with your image URL or path */
+  background-size: cover; /* Ensures the image covers the entire container */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents tiling */
+  padding: 20px; /* Optional: add padding so content doesn't touch edges */
+  border-radius: 8px; /* Optional: rounded corners for aesthetic */
+  /* Optional: add a semi-transparent overlay for better readability */
+  position: relative;
+  
+  
+}
+
+/* Optional: To add a semi-transparent overlay for better text readability */
+#assessmentForm::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.8); /* White overlay with transparency */
+  border-radius: 0px; /* Match the container's border radius */
+  z-index: 0; /* Place behind the content */
+  border-color: greenyellow;
+}
+
+/* Make sure the content inside is above overlay */
+#assessmentForm > * {
+  position: relative;
+  z-index: 1;
+} 
+    
+    
+    
+    
+  #fixedHeader {
+  position: sticky;
+  top: 0;
+  background-color: #fff; /* or your background */
+  z-index: 1000; /* ensure it's above other content */
+  padding: 5px 0;
+  border-bottom: 1px solid #ccc;
+}  
+    
+ /* Add this CSS to your stylesheet or inside a <style> tag */
+.field-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px; /* Adjust the spacing as needed */
+}
+
+
+  
+  
+  
+  
+  
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    
+
+    
+    
+ /* General responsive adjustments */
+form {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  padding: 10px;
+}
+
+#assessmentForm {
+  padding: 15px;
+  background-image: url('Images/DataCol.jfif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 8px;
+  /* For better readability on small screens, add semi-transparent overlay */
+}
+
+input[type="number"], input[type="text"] {
+  width: 100%; /* Make inputs full width on small screens */
+  max-width: 100%; /* Prevent exceeding container width */
+  box-sizing: border-box;
+}
+
+/* Buttons styling for better mobile usability */
+button {
+  width: auto;
+  padding: 12px 20px;
+  font-size: 16px;
+}
+  
+
+  
+
+/* Flex layout for .row - stack columns on small screens */
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+  }
+  .column {
+    width: 100%;
+  }
+  /* Adjust button group for stacking */
+  .button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .button-group button {
+    width: 80%;
+    margin: 8px 0;
+  }
+}   
+  
+  
+  @media (max-width: 768px) {
+  body {
+    font-size: 14px; /* Reduce overall font size for small screens */
+  }
+  /* Optionally, target specific elements for further size adjustments */
+  h2 {
+    font-size: 25px;
+  }
+  h3 {
+    font-size: 20px;
+  }
+  label {
+    font-size: 12px;
+  }
+  input[type="text"], select, textarea {
+    font-size: 12px;
+  }
+  button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
+    
+   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+    
+
+</style>
+</head>
+<body>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+
+<form id="function">
+<img src="Images/harmony%20logo%202.png" alt="School Logo" id="schoolLogo" style="display: block; margin: 10px auto; max-width: 200px; height: auto; mix-blend-mode: multiply;" />
+  
+<h2> Biawen Data Collection</h2>
+    
+
+
+<!-- Search input for Persons ID -->
+<div style="text-align: center; margin-bottom: 10px;">
+
+  
+  
+  <input type="text" id="searchID" list="studentIDs" style="width: 250px; height: 40px; font-size: 14px;" placeholder= "Enter/select person(s) name"/>
+  <datalist id="studentIDs"></datalist>
+  
+   <button type="button" onclick="searchByID()" style="background-color: Black; color: white; border: none; padding: 9px 16px; cursor: pointer; border-radius: 4px;">
+    <i class="fas fa-search"></i> Search
+  </button>
+
+  <button type="button" onclick="clearAssessmentFields()" style="background-color: grey; color: white; border: none; padding: 10px 15px; margin: 5px; cursor: pointer; border-radius: 4px;">
+    <i class="fas fa-eraser"></i> Clear
+  </button>
+
+    <button id="refreshBtn" onclick="refreshPage()" style="background-color: slategrey; color: white; border: none; padding: 9px 16px; cursor: pointer; border-radius: 4px;">
+  <i class="fas fa-sync-alt"></i> Refresh
+  </button>
+  
+  
+</div>
+
+<div class="button-group" style="margin-top: 10px; text-align: center;">
+  <!-- Submit Button (Purple) -->
+  <button type="button" onclick="submitData()" style="background-color: blue; color: white; border: none; padding: 10px 15px; margin: 5px; cursor: pointer; border-radius: 4px;">
+    <i class="fas fa-paper-plane"></i> Submit
+  </button>
+  
+  <button type="button" onclick="deleteRecord()" style="background-color: darkred; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px;">
+  <i class="fas fa-trash-alt"></i> Delete Record
+</button>
+  
+      <!-- Clear All Data (Grey) -->
+  <button type="button" onclick="clearAllData()" style="background-color: red; color: white; border: none; padding: 10px 15px; margin: 5px; cursor: pointer; border-radius: 4px;">
+    <i class="fas fa-trash"></i> Clear All Data
+  </button>
+  
+
+<input type="file" id="csvUpload" accept=".csv" style="display:none;" onchange="loadCSVFile()" />
+
+    
+
+  
+   <!-- Drop down list fucntions -->
+<div class="button-group" style="margin-top: 10px; text-align: center;">
+  <select id="actionSelect" style="padding: 10px; font-size: 14px;">
+    <option value="" disabled selected>Select Function</option>
+    <option value="exportCSV">Export to CSV</option>
+    <option value="exportID">Export ID Photo</option>
+    <option value="exportAllID">Export All ID Photos</option>
+    <option value="generateSummaryReport">Summary Report</option>
+  </select>
+  <button onclick="executeSelectedAction()" style="padding: 10px 20px; margin-left: 10px; font-size: 14px; cursor:pointer;">
+    Execute
+  </button>
+  
+
+
+
+
+  
+  
+  
+  <!-- File input to select CSV -->
+<input type="file" id="csvFileInput" accept=".csv" />
+
+<!-- Button to trigger parsing -->
+<button id="parseCsvButton" style="padding: 10px 20px; margin-left: 10px; font-size: 14px; cursor:pointer; background-color:#217346; color:#ffffff; border:none; border-radius:4px;">
+  Import CSV
+</button>
+
+<script>
+  // Your existing parseCSV function should be included here or in an external JS file
+
+  document.getElementById('parseCsvButton').addEventListener('click', () => {
+    const fileInput = document.getElementById('csvFileInput');
+    const file = fileInput.files[0];
+
+    if (!file) {
+      alert('Please select a CSV file to import.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const csvText = e.target.result;
+      parseCSV(csvText); // Call your function here
+    };
+    reader.readAsText(file);
+  });
+</script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</div>
+  
+</div>
+ </form> 
+
+<br>
+
+<form id="assessmentForm">
+
+
+  <!-- Scores (A1-A10) and Assessments (S1-S10) side by side -->
+  <div class="row">
+    <!-- A1-A10 Inputs -->
+<div class="column">
+  
+  <h3>Demographics Data</h3>
+  
+<div class="field-group" style="display: flex; align-items: center; margin-bottom: 10px;">
+  <label for="famNo">Family No:</label>
+  <input 
+    type="text" 
+    id="famNo" 
+    name="famNo" 
+    required 
+    style="width: 300px; margin-left: 10px;"
+    oninput="convertToTitleCase(this); updateFamilyID();"
+  />
+</div>
+
+<div class="field-group" style="display: flex; align-items: center; margin-bottom: 10px;">
+  <label for="subFam">Sub Family:</label>
+  <input 
+    type="text" 
+    id="subFam" 
+    name="subFam" 
+    required 
+    style="width: 300px; margin-left: 10px;"
+    oninput="convertToTitleCase(this); updateFamilyID();"
+  />
+</div>
+
+<div class="field-group" style="display: flex; align-items: center; margin-bottom: 10px;">
+  <label for="famID">Family ID:</label>
+  <input 
+    type="text" 
+    id="famID" 
+    name="famID" 
+    required 
+    disabled
+    aria-disabled="true"
+    style="width: 300px; margin-left: 10px; background-color: #e0e0e0; color: #555; cursor: not-allowed;"
+  />
+</div>
+
+
+    <div class="field-group" style="display: flex; align-items: center;">
+  <label for="famName">Family Name:</label>
+  <input 
+    type="text" 
+    id="famName" 
+    name="famName" 
+    required 
+    style="width: 300px; margin-left: 10px;"
+    oninput="this.value = this.value.toLowerCase().replace(/\b\w/g, function(l) { return l.toUpperCase(); });"
+  />
+</div>
+    
+  
+  
+<script>
+  // Function to convert input to Title Case
+  function convertToTitleCase(input) {
+    input.value = input.value.toLowerCase().replace(/\b\w/g, function(l) { return l.toUpperCase(); });
+  }
+
+  // Function to update Family ID based on SubFam and idNo
+  function updateFamilyID() {
+    const subFam = document.getElementById('subFam').value.trim();
+    const famNo = document.getElementById('famNo').value.trim();
+    const famID = document.getElementById('famID');
+
+    // Combine the two values
+    const combinedID = '2_' + famNo + subFam;
+
+    // Set the combined ID in the disabled input
+    famID.value = combinedID;
+  }
+</script>
+  
+  
+
+  
+  
+  
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="A1">First Name:</label>
+  <input 
+    type="text" 
+    id="A1" 
+    name="A1" 
+    required 
+    style="width: 300px; margin-left: 10px;"
+    oninput="this.value = this.value.toLowerCase().replace(/\b\w/g, function(l) { return l.toUpperCase(); });"
+  />
+</div>
+  
+  
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="A2">Surname:</label>
+  <input 
+    type="text" 
+    id="A2" 
+    name="A2" 
+    required 
+    style="width: 300px; margin-left: 10px;"
+    oninput="this.value = this.value.toUpperCase();"
+  />
+</div>
+
+  
+<div class="field-group" style="display: flex; align-items: center;">
+ <label for="idNo" style="color: grey; ">FULL NAME: </label>
+  <input 
+    type="text" 
+    id="idNo" 
+    name="idNo" 
+    disabled 
+    oninput="this.value = this.value.toUpperCase();"
+    style="width: 300px; margin-left: 10px; background-color: #e0e0e0; color: #555; cursor: not-allowed;"
+  />
+</div>
+
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="A4">Sex:</label>
+  <select 
+    id="A4" 
+    name="A4" 
+    required 
+     style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </select>
+</div>
+
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="A5">Date of Birth:</label>
+  <input
+    type="date"
+    id="A5"
+    name="A5"
+    required
+    style="width: 300px; height: 30px; margin-left: 10px;"
+  />
+</div>
+
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="A6">Relationship:</label>
+  <select 
+    id="A6" 
+    name="A6" 
+    required 
+    style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Head">Head</option>
+    <option value="Spouse">Spouse</option>
+    <option value="Son">Son</option>
+    <option value="Daughter">Daughter</option>
+    <option value="Son In-law">Son In-law</option>
+    <option value="Daughter In-law">Daughter In-law</option>
+    <option value="Relatives">Relatives</option>
+    <option value="Non-relatives">Non-relatives</option>
+  </select>
+</div>
+
+    <div class="field-group" style="display: flex; align-items: center;">
+  <label for="A15">Maritial Status:</label>
+  <select 
+    id="A15" 
+    name="A15" 
+    required 
+     style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Married">Married</option>
+    <option value="Un-married">Un-married</option>
+    <option value="Defector">Defector</option>
+    <option value="Separated">Separated</option>
+    <option value="Devorced">Devorced</option>
+    <option value="N/A">N/A</option>
+    
+  </select>
+</div>   
+  
+  
+  
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="A7">Descent:</label>
+  <select 
+    id="A7" 
+    name="A7" 
+    required 
+     style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Biawen">Biawen</option>
+    <option value="Kaiyoge">Kaiyoge</option>
+    <option value="Kasigu">Kasigu</option>
+    <option value="Kelege">Kelege</option>
+    <option value="Kongawe1">Kongawe1</option>
+    <option value="Kongawe2">Kongawe2</option>
+    <option value="Luani">Luani</option>
+    <option value="Other">Other</option>
+  </select>
+</div>  
+  
+    
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="A8">Origin:</label>
+  <select 
+    id="A8" 
+    name="A8" 
+    required 
+     style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Biawen">Biawen</option>
+    <option value="Wau-waria">Wau-waria</option>
+    <option value="Bulolo">Bulolo</option>
+    <option value="Morobe">Morobe</option>
+    <option value="Madang">Madang</option>
+    <option value="East Sepik">East Sepik</option>
+    <option value="West Sepik (Sandaun)">West Sepik (Sandaun)</option>
+    <option value="Eastern Highlands">Eastern Highlands</option>
+    <option value="Chimbu">Chimbu</option>
+    <option value="Jiwaka">Jiwaka</option>
+    <option value="Western Highlands">Western Highlands</option>
+    <option value="Hela">Hela</option>
+    <option value="Southern">Southern</option>
+    <option value="Enga">Enga</option>
+    <option value="Central">Central</option>
+    <option value="Gulf">Gulf</option>
+    <option value="Western">Western</option>
+    <option value="Oro">Oro</option>
+    <option value="Milne Bay">Milne Bay</option>
+    <option value="Manus">Manus</option>
+    <option value="New Ireland">New Ireland</option>
+    <option value="East New Brittain">East New Brittain</option>
+    <option value="West New Brittain">West New Brittain</option>
+    <option value="ABG">ABG</option>
+    <option value="Overseas">Overseas</option>
+    
+  </select>
+</div>    
+  
+
+  
+  
+  <div class="field-group" style="display: flex; align-items: center;">
+  <label for="A17">Residence:</label>
+  <select 
+    id="A17" 
+    name="A17" 
+    required 
+    style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Biawen">Biawen</option>
+    <option value="Nearby villages">Nearby villages</option>
+    <option value="Wau-waria">Wau-waria</option>
+    <option value="Bulolo">Bulolo</option>
+    <option value="Menyamya">Menyamya</option>
+    <option value="Huon Gulf">Huon Gulf</option>
+    <option value="Markham">Markham</option>
+    <option value="Finshafen">Finshafen</option>  
+    <option value="Tewai-siasi">Tewai-siasi</option>
+    <option value="Nawaeb">Nawaeb</option>
+    <option value="Ambunti Dreikikir">Ambunti Dreikikir</option>
+    <option value="Angoram">Angoram</option>
+    <option value="Maprik">Maprik</option>
+    <option value="Wewak">Wewak</option>
+    <option value="Wosera-Gawi">Wosera-Gawi</option>
+    <option value="Yangoru-Sausia">Yangoru-Sausia</option>
+    <option value="Bogia">Bogia</option>
+    <option value="Madang">Madang</option>
+    <option value="Middle Ramu">Middle Ramu</option>
+    <option value="Raicost">Raicost</option>
+    <option value="Sumkar">Sumkar</option>
+    <option value="Usino-Bundi">Usino-Bundi</option>
+    <option value="Aitape-Lumi">Aitape-Lumi</option>
+    <option value="Nuku">Nuku</option>
+    <option value="Telefomin">Telefomin</option>
+    <option value="Vanimo Green">Vanimo Green</option>
+    
+    <option value="Central Bougainville">Central Bougainville</option>
+    <option value="North Bougainville">North Bougainville</option>
+    <option value="South Bougainville">South Bougainville</option>
+    
+    <option value="Gazelle">Gazelle</option>
+    <option value="Kokopo">Kokopo</option>
+    <option value="Pomio">Pomio</option>
+    <option value="Rabaul">Rabaul</option>
+    
+    <option value="Manus">Manus</option>
+    
+    <option value="Namatanai">Namatanai</option>
+    <option value="Kavieng">Kavieng</option>
+    
+    <option value="Daulo">Daulo</option>
+    <option value="Goroka">Goroka</option>
+    <option value="Henganofi">Henganofi</option>
+    <option value="Kainantu">Kainantu</option>
+    <option value="Lufa">Lufa</option>
+    <option value="Obura Wonenara">Obura Wonenara</option>
+    <option value="Okapa">Okapa</option>
+    <option value="Unggai Bena">Unggai Bena</option>
+    
+    <option value="Kandep">Kandep</option>
+    <option value="Kompiam Ambun">Kompiam Ambun</option>
+    <option value="Laigaip-Pogera">Laigaip-Pogera</option>
+    <option value="Wabag">Wabag</option>
+    <option value="Wapenamanda">Wapenamanda</option>
+    
+    <option value="Chuave">Chuave</option>
+    <option value="Gumine">Gumine</option>
+    <option value="Karimui-Nomane">Karimu-Nomane</option>
+    <option value="Kerowagi">Kerowagi</option>
+    <option value="Kundiawa">Kundiawa</option>
+    <option value="Sina Sina Yongumulg">Sina Sina Yongumulg</option>
+    
+    <option value="Lalibu Pangia">Lalibu Pangia</option>
+    <option value="Imbonggu">Imbonggu</option>
+    <option value="Kagua Erave">Kagua Erave</option>
+    <option value="Mendi">Mendi</option>
+    <option value="Nipa Kutubu">Nipa Kutubu</option>
+    
+    <option value="Tari-Pori">Tari-Pori</option>
+    <option value="Komo-Magarima">Komo-Magarima</option>
+    <option value="Koroba Kopiago">Koroba Lake Kopiago</option>
+    <option value="Komo-Hulia">Komo-Hulia</option>
+    
+    <option value="Minj">Minj</option>
+    <option value="Banz">Banz</option>
+    <option value="Nondulg">Nondulg</option>
+    <option value="Anglipm rural">Anglipm rural</option>
+    
+    <option value="Dei">Dei</option>
+    <option value="Hagen-Central">Hagen-Central</option>
+    <option value="Tabul Nebilyer">Tabul Nebilyer</option>
+    <option value="Mul Baiyer">Mul Baiyer</option>
+    <option value="North Waghi">North Waghi</option>
+    
+    
+    <option value="Abau">Abau</option>
+    <option value="Goilala">Goilala</option>
+    <option value="Kairiku-Hiri">Kairiku-Hiri</option>
+    <option value="Rigo">Rigo</option>
+    
+    <option value="Kerema">Kerema</option>
+    <option value="Kikori">Kikori</option>
+    
+    <option value="Alotau">Alotau</option>
+    <option value="Esa'ala">Esa'ala</option>
+    <option value="Kiriwina Goodenough">Kiriwina Goodenough</option>
+    <option value="Samarai Murua">Samarai Murua</option>
+    
+    <option value="Port Moresby">Port Moresby</option>
+    <option value="Moresby North-East">Moresby North-East</option>
+    <option value="Moresby North-West">Moresby North-West</option>
+    <option value="Moresby South">Moresby South</option>
+    
+    <option value="Ijivitari">Ijivitari</option>
+    <option value="Sohe">Sohe</option>
+    <option value="Poppondetta">Poppondetta</option>
+    
+    <option value="North Fly">North Fly</option>
+    <option value="Middle Fly">Middle Fly</option>
+    <option value="South Fly">South Fly</option>
+    <option value="Tabubil">Tabubil</option>
+    <option value="Kiunga">Kiunga</option>
+    <option value="Balimo">Balimo</option>
+    <option value="Daru">Daru</option>
+    
+    <option value="Overseas">Overseas</option>
+  </select>
+</div>
+
+<div class="field-group" style="display: flex; align-items: center; margin-top: 10px;">
+  <label for="A9" style="color: grey;">Province:</label>
+  <select 
+    id="A9" 
+    name="A9" 
+    disabled 
+    style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Morobe">Morobe</option>
+    <option value="Madang">Madang</option>
+    <option value="East Sepik">East Sepik</option>
+    <option value="West Sepik (Sandaun)">West Sepik (Sandaun)</option>
+    <option value="Eastern Highlands">Eastern Highlands</option>
+    <option value="Chimbu">Chimbu</option>
+    <option value="Jiwaka">Jiwaka</option>
+    <option value="Western Highlands">Western Highlands</option>
+    <option value="Hela">Hela</option>
+    <option value="Southern">Southern</option>
+    <option value="Enga">Enga</option>
+    <option value="Central">Central</option>
+    <option value="Gulf">Gulf</option>
+    <option value="Western">Western</option>
+    <option value="NCDC">NCDC</option>
+    <option value="Oro">Oro</option>
+    <option value="Miline Bay">Milne Bay</option>
+    <option value="Manus">Manus</option>
+    <option value="New Ireland">New Ireland</option>
+    <option value="East New Brittain">East New Brittain</option>
+    <option value="West New Brittain">West New Brittain</option>
+    <option value="ABG">ABG</option>
+    <option value="Overseas">Overseas</option>
+  </select>
+</div>
+
+<script>
+  // Define a mapping from residence to province
+  const residenceToProvince = {
+    "Biawen": "Morobe",
+    "Nearby villages": "Morobe",
+    "Wau-waria": "Morobe",
+    "Bulolo": "Morobe",
+    "Menyamya": "Morobe",
+    "Huon Gulf": "Morobe",
+    "Markham": "Morobe",
+    "Finshafen": "Morobe",
+    "Tewai-siasi": "Morobe",
+    "Nawaeb": "Morobe",
+    "Ambunti Dreikikir": "East Sepik",
+    "Angoram": "East Sepik",
+    "Maprik": "East Sepik",
+    "Wewak": "East Sepik",
+    "Wosera-Gawi": "East Sepik",
+    "Yangoru-Sausia": "East Sepik",
+    "Bogia": "Madang",
+    "Madang": "Madang",
+    "Middle Ramu": "Madang",
+    "Raicost": "Madang",
+    "Sumkar": "Madang",
+    "Usino-Bundi": "Madang",
+    "Aitape-Lumi": "West Sepik (Sandaun)",
+    "Nuku": "West Sepik (Sandaun)",
+    "Telefomin": "West Sepik (Sandaun)",
+    "Vanimo Green": "West Sepik (Sandaun)",
+    
+    "Central Bougainville": "ABG",
+    "North Bougainville": "ABG",
+    "South Bougainville": "ABG",
+    
+    "Gazelle": "East New Brittain",
+    "Kokopo": "East New Brittain",
+    "Pomio": "East New Brittain",
+    "Rabaul": "East New Brittain",
+    
+    "Manus": "Manus",
+    
+    "Namatanai": "New Ireland",
+    "Kavieng": "New Ireland",
+    
+    "Kandiran Glouster": "West New Brittain",
+    "Talasea": "West New Brittain",
+    
+    "Daulo": "Eastern Highlands",
+    "Goroka": "Eastern Highlands",
+    "Henganofi": "Eastern Highlands",
+    "Kainantu": "Eastern Highlands",
+    "Lufa": "Eastern Highlands",
+    "Okapa": "Eastern Highlands",
+    "Obura Wonenara": "Eastern Highlands",
+    
+    "Kandep": "Enga",
+    "Kompiam-Ambun": "Enga",
+    "Laigap-Pogera": "Enga",
+    "Wabag": "Enga",
+    "Wapenamanda": "Enga",
+    
+    "Guave": "Chimbu",
+    "Gumine": "Chimbu",
+    "Karimui-Nomane": "Chimbu",
+    "Kerowagi": "Chimbu",
+    "Kundiawa": "Chimbu",
+    "Sina Sina Yongumulg": "Chimbu",
+    
+    "lalibu Pangia": "SHP",
+    "Imbongu": "SHP",
+    "Kagua Erave": "SHP",
+    "Mendi": "SHP",
+    "Nipa Kutubu": "SHP",
+    
+    "Tari-Pori": "Hela",
+    "Komo Magarima": "Hela",
+    "Koroba Kopiago": "Hela",
+    "Komo-Hulia": "Hela",
+    
+    "Minj": "Jiwaka",
+    "Banz": "Jiwaka",
+    "Nondulg": "Jiwaka",
+    "Jimi": "Jiwaka",
+    
+    "Dei": "WHP",
+    "Hagen-Central": "WHP",
+    "Tambul Nebilyer": "WHP",
+    "Mul-Baiyer": "WHP",
+    "North Waghi": "WHP",
+    
+    "Abau": "Central",
+    "Goilala": "Central",
+    "Kairiku-Hiri": "Central",
+    "Rigo": "Central",
+    
+    "Kerema": "Gulf",
+    "Kikori": "Gulf",
+    
+    "Alotau": "Miline Bay",
+    "Esa'ala": "Miline Bay",
+    "Kiriwina Goodenough": "Miline Bay",
+    "Samarai Murua": "Miline Bay",
+    
+    "Port Moresby": "NCDC",
+    "Moresby North West": "NCDC",
+    "Moresby North East": "NCDC",
+    "Moresby South": "NCDC",
+    
+    "Ijivitari": "Oro",
+    "Sohe": "Oro",
+    "Poppondetta": "Oro",
+    
+    "North Fly": "Western",
+    "Middle Fly": "Western",
+    "South Fly": "Western",
+    "Daru": "Western",
+    "Kiunga": "Western",
+    "Tabubil": "Western",
+    "North Fly": "Western",
+    
+    "Overseas": "Overseas"
+  };
+
+  // Get references to select elements
+  const residenceSelect = document.getElementById('A17');
+  const provinceSelect = document.getElementById('A9');
+
+  // Add event listener to residence select
+  residenceSelect.addEventListener('change', function() {
+    const selectedResidence = this.value;
+    const province = residenceToProvince[selectedResidence] || '';
+
+    // Loop through province options and select the matching one
+    for (let i = 0; i < provinceSelect.options.length; i++) {
+      if (provinceSelect.options[i].value === province) {
+        provinceSelect.selectedIndex = i;
+        break;
+      }
+    }
+  });
+</script>
+
+
+  <div class="field-group" style="display: flex; align-items: center;">
+  <label for="A10">PLWD:</label>
+  <select 
+    id="A10" 
+    name="A10" 
+    required 
+    style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+    
+  </select>
+</div> 
+  
+
+    <div class="field-group" style="display: flex; align-items: center;">
+  <label for="A11">Dissability:</label>
+  <select 
+    id="A11" 
+    name="A11" 
+    required 
+     style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Mute">Mute</option>
+    <option value="Deaf">Deaf</option>
+    <option value="Blind">Blind</option>
+    <option value="Paralyse">Paralyse</option>
+    <option value="Mentally retarded">Mentally retarded</option>
+    
+  </select>
+</div> 
+  
+<!-- Hide A10, make it vissible if A12 is Yes-->
+<script>
+  window.addEventListener('load', () => {
+    document.getElementById('A11').closest('.field-group').style.display = 'none';
+
+    // Add event listener to A10
+    document.getElementById('A10').addEventListener('change', function() {
+      if (this.value === 'Yes') { // Assuming 'Yes' has value '1'
+        document.getElementById('A11').closest('.field-group').style.display = 'flex';
+      } else {
+        document.getElementById('A11').closest('.field-group').style.display = 'none';
+      }
+    });
+  });
+</script>
+  
+  
+  
+  
+  <div class="field-group" style="display: flex; align-items: center;">
+  <label for="A12">Education:</label>
+  <select 
+    id="A12" 
+    name="A12" 
+    required 
+     style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Not Started">Not Started</option>
+    <option value="EP">EP</option>
+    <option value="E1">E1</option>
+    <option value="E2">E2</option>
+    <option value="Grade 3">Grade 3</option>
+    <option value="Grade 4">Grade 4</option>
+    <option value="Grade 5">Grade 5</option>
+    <option value="Grade 6">Grade 6</option>
+    <option value="Grade 7">Grade 7</option>
+    <option value="Grade 8">Grade 8</option>
+    <option value="Grade 9">Grade 9</option>
+    <option value="Grade 10">Grade 10</option>
+    <option value="Grade 11">Grade 11</option>
+    <option value="Grade 12">Grade 12</option>
+    <option value="Short-course">Short-course</option>
+    <option value="TVET">TVET</option>
+    <option value="College">College</option>
+    <option value="University">University</option>
+    <option value="Post Graduate">Post Graduate</option>
+    <option value="No School">No School</option>
+
+    
+  </select>
+</div>   
+  
+    <div class="field-group" style="display: flex; align-items: center;">
+  <label for="A13">Activity:</label>
+  <select 
+    id="A13" 
+    name="A13" 
+    required 
+     style="width: 300px; height: 30px; margin-left: 10px;"
+  >
+    <option value="" disabled selected style="color: grey;">Select</option>
+    <option value="Student">Student</option>
+    <option value="Subsistence Farmer">Subsistance Farmer</option>
+    <option value="Self Employed">Self Employed</option>
+    <option value="Self Employed_SME">Self Employed_SME</option>
+    <option value="Self Employed_SMEC">Self Employed_SMEC</option>
+    <option value="Self Employed_Bussiness Owner">Self Employed_Bussiness Owner</option>
+    <option value="Employed_Public sector">Employed_Public sector</option>
+    <option value="Employed_Private sector">Employed_Private sector</option>
+    <option value="Voluntary_Pastoral ministry">Voluntary_Pastoral ministry</option>
+    <option value="Voluntary_Community work">Voluntary_Community work</option>
+    <option value="Voluntary_Community leadership">Voluntary_Community leadership</option>
+    <option value="Dependant_Aged">Dependant_Aged</option>
+    <option value="Dependant_Under age">Dependant_Under age</option>
+    <option value="Dependant_Vulnerable">Dependant_Vulnerable</option>
+    
+  </select>
+</div> 
+  
+  
+  
+<!-- Comments textarea -->
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="A16">Comments:</label>
+  <textarea
+    id="A16"
+    name="A16"
+    required
+    style="
+      width: 300px; 
+      margin-left: 10px; 
+      height: 60px; 
+      padding: 5px; 
+      box-sizing: border-box; 
+      text-align: justify; 
+      overflow-wrap: break-word; 
+      white-space: pre-wrap; 
+      resize: none;
+      font-family: Arial, Helvetica, sans-serif"
+    oninput="this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);"
+  ></textarea>
+</div>
+
+  
+  
+<!-- Upload ID Photo -->
+<div class="field-group" style="display: flex; align-items: center;">
+  <label for="idPhoto">Upload ID Photo:</label>
+  <input type="file" id="idPhoto" accept="image/*" onchange="loadIDPhoto()" />
+</div>
+  
+  <!-- Image preview appears below upload input -->
+
+<img id="idPhotoPreview" src="" alt="ID Photo Preview" style="margin-top: 10px; max-width: 200px; display: none; border: 1px solid #ccc; padding: 5px; display:block; margin-left:auto; margin-right:auto;" />
+  
+<input type="hidden" id="idPhotoData" />
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+<script>
+    
+
+  const firstNameInput = document.getElementById('A1');
+  const surnameInput = document.getElementById('A2');
+  const fullNameInput = document.getElementById('idNo');
+
+  function updateFullName() {
+    const firstName = firstNameInput.value.trim();
+    const surname = surnameInput.value.trim();
+    fullNameInput.value = (firstName + ' ' + surname);
+    
+  }
+
+  firstNameInput.addEventListener('input', updateFullName);
+  surnameInput.addEventListener('input', updateFullName);
+
+  
+  
+  
+
+  
+// Initialize data array from local storage or as empty
+let dataStore = JSON.parse(localStorage.getItem('biawenData')) || [];
+  
+  
+  // Add this inside your window load event
+  window.addEventListener('load', () => {
+    dataStore = JSON.parse(localStorage.getItem('biawenData')) || [];
+    populateDatalist();
+
+    // Existing event listener for A10
+    document.getElementById('A10').addEventListener('change', function() {
+      const dissabilityField = document.getElementById('A11');
+      if (this.value === 'No') {
+        dissabilityField.value = '';
+      }
+    });
+  });
+
+
+  
+  
+  
+  
+// 1. Submit function
+function submitData() {
+  // Collect form data
+  const famNo = document.getElementById('famNo').value.trim();
+  const subFam = document.getElementById('subFam').value.trim();
+  const famID = document.getElementById('famID').value.trim();
+  const famName = document.getElementById('famName').value.trim();
+  const A1 = document.getElementById('A1').value.trim();
+  const A2 = document.getElementById('A2').value.trim();
+  const idNo = document.getElementById('idNo').value.trim();
+  const A4 = document.getElementById('A4').value;
+  const A5 = document.getElementById('A5').value;
+  const A6 = document.getElementById('A6').value;
+  const A7 = document.getElementById('A7').value;
+  const A8 = document.getElementById('A8').value;
+  const A17 = document.getElementById('A17').value;
+  const A9 = document.getElementById('A9').value;
+  const A10 = document.getElementById('A10').value;
+  const A11 = document.getElementById('A11').value;
+  const A12 = document.getElementById('A12').value;
+  const A13 = document.getElementById('A13').value;
+  const A15 = document.getElementById('A15').value;
+  const A16 = document.getElementById('A16').value;
+
+  // ID Photo Data URL
+  const idPhotoDataUrl = document.getElementById('idPhotoData').value || '';
+
+  // Create the new record object
+  const newRecord = {
+    famNo,
+    subFam,
+    famID,
+    famName,
+    firstName: A1,
+    surname: A2,
+    fullName: idNo,
+    sex: A4,
+    dateOfBirth: A5,
+    relationship: A6,
+    descent: A7,
+    origin: A8,
+    residence: A17,
+    province: A9,
+    plwd: A10,
+    dissability: A11,
+    education: A12,
+    activity: A13,
+    maritialStatus: A15,
+    comments: A16,
+    idPhoto: idPhotoDataUrl
+  };
+
+  // Retrieve existing data
+  let data = JSON.parse(localStorage.getItem('biawenData')) || [];
+
+  // Find if record with same fullName exists
+  const index = data.findIndex(item => item.fullName === newRecord.fullName);
+
+  if (index !== -1) {
+    // Update existing record
+    data[index] = newRecord;
+  } else {
+    // Add new record
+    data.push(newRecord);
+  }
+
+  // Save back to local storage
+  localStorage.setItem('biawenData', JSON.stringify(data));
+
+  alert('Data saved successfully!');
+
+  // Reset form
+  document.getElementById('assessmentForm').reset();
+
+  // Clear photo preview
+  document.getElementById('idPhotoPreview').src = '';
+  document.getElementById('idPhotoPreview').style.display = 'none';
+
+  // Refresh datalist
+  populateDatalist();
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+   // 2. Search fucntion
+function searchByID() {
+  const searchInput = document.getElementById('searchID').value.trim().toLowerCase();
+  const data = JSON.parse(localStorage.getItem('biawenData')) || [];
+
+  const record = data.find(item => item.fullName && item.fullName.toLowerCase() === searchInput);
+
+  if (record) {
+    // Populate form fields (keep your existing code)
+    document.getElementById('famNo').value = record.famNo || '';
+    document.getElementById('subFam').value = record.subFam || '';
+    document.getElementById('famID').value = record.famID || '';  
+
+    document.getElementById('famName').value = record.famName || '';  
+    document.getElementById('A1').value = record.firstName || '';
+    document.getElementById('A2').value = record.surname || '';
+    document.getElementById('idNo').value = record.fullName|| ''; 
+    document.getElementById('A4').value = record.sex || '';
+    document.getElementById('A5').value = record.dateOfBirth || '';
+    document.getElementById('A6').value = record.relationship || '';
+    document.getElementById('A7').value = record.descent || '';
+    document.getElementById('A8').value = record.origin || '';
+    document.getElementById('A17').value = record.residence || '';
+    document.getElementById('A9').value = record.province || '';
+    document.getElementById('A10').value = record.plwd || '';
+    document.getElementById('A11').value = record.dissability || '';
+    document.getElementById('A12').value = record.education || '';
+    document.getElementById('A13').value = record.activity || '';
+    document.getElementById('A15').value = record.maritialStatus || '';
+    document.getElementById('A16').value = record.comments || '';
+
+    // Load ID photo if available
+    const idPhotoPreview = document.getElementById('idPhotoPreview');
+    if (record.idPhoto && record.idPhoto !== '') {
+      idPhotoPreview.src = record.idPhoto;
+      idPhotoPreview.style.display = 'block';
+    } else {
+      idPhotoPreview.src = '';
+      idPhotoPreview.style.display = 'none';
+    }
+
+    // Set the currentRecord to the loaded record
+    currentRecord = record;
+  } else {
+    alert('No record found with name: ' + document.getElementById('searchID').value);
+    currentRecord = null; // reset if not found
+  }
+}
+  
+  
+  
+  
+  
+  
+function populateDatalist() {
+  const data = JSON.parse(localStorage.getItem('biawenData')) || [];
+  const datalist = document.getElementById('studentIDs');
+  datalist.innerHTML = '';
+
+  data.forEach(item => {
+    const option = document.createElement('option');
+    // Populate with full name for easier search
+    if (item.fullName && item.fullName.trim() !== '') {
+      option.value = item.fullName;
+    } else {
+      // fallback if fullName isn't set
+      option.value = item.idNo || '';
+    }
+    datalist.appendChild(option);
+  });
+}
+
+// Call on page load
+window.addEventListener('load', () => {
+  dataStore = JSON.parse(localStorage.getItem('biawenData')) || [];
+  populateDatalist();
+});
+  
+
+  
+  
+  
+  
+  
+  
+ // 3. Clear function 
+function clearAssessmentFields() {
+  document.getElementById('assessmentForm').reset();
+
+  const preview = document.getElementById('idPhotoPreview');
+  preview.src = '';
+  preview.style.display = 'none';
+
+  document.getElementById('idPhoto').value = '';
+  document.getElementById('searchID').value = '';
+
+  // Reset label colors
+  document.querySelectorAll('#assessmentForm label').forEach(label => {
+    label.style.color = '';
+  });
+
+  // Reset input and select styles
+  document.querySelectorAll('#assessmentForm input[type="text"], #assessmentForm select').forEach(element => {
+    element.style.backgroundColor = '';
+    element.style.color = '';
+  });
+
+  // Reset Date of Birth (A5) text color
+const dobField = document.getElementById('A5');
+if (dobField) {
+  dobField.value = '';
+  dobField.style.backgroundColor = ''; // Reset background
+  dobField.style.color = ''; // Reset text color
+}
+}
+  
+  
+  
+  
+// 4. Clear All function
+function clearAllData() {
+  if (confirm("Are you sure you want to delete all stored data?")) {
+    // Remove data from local storage
+    localStorage.removeItem('biawenData');
+
+    // Clear the in-memory data array
+    dataStore = [];
+
+    // Clear the form fields
+    document.getElementById('assessmentForm').reset();
+
+    // Clear the datalist options
+    document.getElementById('studentIDs').innerHTML = '';
+
+    // Hide the ID Photo preview
+    const preview = document.getElementById('idPhotoPreview');
+    preview.src = '';
+    preview.style.display = 'none';
+
+    // Reset label colors to default
+    document.querySelectorAll('#assessmentForm label').forEach(label => {
+      label.style.color = ''; // Reset to default style
+    });
+
+    // Reset input and select styles to default
+    document.querySelectorAll('#assessmentForm input[type="text"], #assessmentForm select').forEach(element => {
+      element.style.backgroundColor = ''; // Reset background
+      element.style.color = '';           // Reset font color
+    });
+
+    alert("All data has been cleared.");
+  }
+}
+
+  
+   // 5. Delete fucntion  
+  function deleteRecord() {
+  const idNo = prompt("Enter the ID No of the record to delete:");
+  if (!idNo) {
+    alert("No ID entered.");
+    return;
+  }
+
+  let data = JSON.parse(localStorage.getItem('biawenData')) || [];
+  const index = data.findIndex(item => item.idNo === idNo.trim());
+
+  if (index === -1) {
+    alert("Record not found.");
+    return;
+  }
+
+  if (confirm(`Are you sure you want to delete record with ID No: ${idNo}?`)) {
+    data.splice(index, 1); // Remove the record
+    localStorage.setItem('biawenData', JSON.stringify(data));
+    alert("Record deleted successfully.");
+
+    // Update the datalist
+    populateDatalist();
+
+    // Optional: clear the form if the deleted record was loaded
+    clearAssessmentFields();
+  }
+}
+  
+  
+  
+  
+  
+  
+  
+ // 5. Import CSV    
+function parseCSV(csvText) {
+  const lines = csvText.trim().split('\n');
+  if (lines.length < 2) {
+    alert("CSV file is empty or improperly formatted.");
+    return;
+  }
+
+  const headers = lines[0].split(',').map(h => h.trim());
+  const normalizedHeaders = headers.map(h => h.toLowerCase().replace(/\s+/g, ''));
+
+  const expectedColumns = [
+    'familyno', 'subfamily', 'familyid', 'familyname', 'firstname', 'surename',
+    'fullname', 'sex', 'dateofbirth', 'relationship', 'descent', 'origin', 'residence',
+    'province', 'plwd', 'dissability', 'education', 'activity', 'maritalst', 'comments'
+  ];
+
+  // Check for missing columns
+  const missingColumns = expectedColumns.filter(col => !normalizedHeaders.includes(col));
+  if (missingColumns.length > 0) {
+    alert(`Missing headers:\n${missingColumns.join(', ')}\n\nYour CSV headers are:\n${headers.join(', ')}`);
+    return;
+  }
+
+  // Map header indices
+  const headerMap = {};
+  headers.forEach((h, i) => {
+    headerMap[h.toLowerCase().replace(/\s+/g, '')] = i;
+  });
+
+  // Get existing data
+  let existingData = JSON.parse(localStorage.getItem('biawenData')) || [];
+
+  // Parse each row
+  for (let i = 1; i < lines.length; i++) {
+    const row = lines[i].split(',').map(cell => cell.trim());
+    if (row.length !== headers.length) {
+      alert(`Row ${i + 1} has incorrect number of columns.`);
+      return;
+    }
+
+    const dataObj = {};
+    dataObj.famNo = row[headerMap['familyno']] || '';
+    dataObj.subFam = row[headerMap['subfamily']] || '';
+    dataObj.famID = row[headerMap['familyid']] || '';
+    dataObj.famName = row[headerMap['familyname']] || '';
+    dataObj.firstName = row[headerMap['firstname']] || '';
+    dataObj.surname = row[headerMap['surename']] || '';
+    dataObj.fullName = row[headerMap['fullname']] || (dataObj.firstName + ' ' + dataObj.surname).trim();
+    dataObj.sex = row[headerMap['sex']] || '';
+    dataObj.dateOfBirth = row[headerMap['dateofbirth']] || '';
+    dataObj.relationship = row[headerMap['relationship']] || '';
+    dataObj.descent = row[headerMap['descent']] || '';
+    dataObj.origin = row[headerMap['origin']] || '';
+    dataObj.residence = row[headerMap['residence']] || '';
+    dataObj.province = row[headerMap['province']] || '';
+    dataObj.plwd = row[headerMap['plwd']] || '';
+    dataObj.dissability = row[headerMap['dissability']] || '';
+    dataObj.education = row[headerMap['education']] || '';
+    dataObj.activity = row[headerMap['activity']] || '';
+    dataObj.maritialStatus = row[headerMap['maritalst']] || '';
+    dataObj.comments = row[headerMap['comments']] || '';
+
+    // Check if record exists
+    const existingIndex = existingData.findIndex(r => r.fullName === dataObj.fullName);
+    if (existingIndex !== -1) {
+      // Update record
+      existingData[existingIndex] = dataObj;
+    } else {
+      // Add new
+      existingData.push(dataObj);
+    }
+  }
+
+  // Save updated data
+  localStorage.setItem('biawenData', JSON.stringify(existingData));
+  populateDatalist();
+
+  alert('CSV imported and data updated successfully!');
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+// 8. Upload ID Photo
+function loadIDPhoto() {
+  const fileInput = document.getElementById('idPhoto');
+  const file = fileInput.files[0];
+  const preview = document.getElementById('idPhotoPreview');
+  const hiddenInput = document.getElementById('idPhotoData');
+
+  if (!file) {
+    alert("Please select an image file.");
+    preview.src = '';
+    preview.style.display = 'none';
+    hiddenInput.value = '';
+    return;
+  }
+
+  if (!file.type.startsWith('image/')) {
+    alert("Please upload a valid image file.");
+    preview.src = '';
+    preview.style.display = 'none';
+    hiddenInput.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const maxSize = 500;
+      let width = img.width;
+      let height = img.height;
+
+      if (width > height) {
+        if (width > maxSize) {
+          height = Math.round((height *= maxSize / width));
+          width = maxSize;
+        }
+      } else {
+        if (height > maxSize) {
+          width = Math.round((width *= maxSize / height));
+          height = maxSize;
+        }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.drawImage(img, 0, 0, width, height);
+      
+      // Save resized image data URL into hidden input
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+      hiddenInput.value = dataUrl;
+
+      // Set the preview src
+      preview.src = dataUrl;
+      preview.style.display = 'block';
+    };
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
+  
+  
+  
+  
+  // 9. Extract Id photo
+function exportIDPhoto() {
+  if (!currentRecord) {
+    alert('Please search and select a person first.');
+    return;
+  }
+
+  if (!currentRecord.idPhoto) {
+    alert('No ID photo available for this person.');
+    return;
+  }
+
+  const imageDataUrl = currentRecord.idPhoto;
+  const fullName = currentRecord.fullName || 'ID';
+
+  // Sanitize filename
+  const sanitizedFullName = fullName.replace(/[^a-z0-9_\-]/gi, '_');
+
+  const filename = sanitizedFullName + '_ID.jpg';
+
+  // Trigger download
+  const a = document.createElement('a');
+  a.href = imageDataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+  
+  
+  
+  
+  
+  
+  
+  
+    // 10. Extract All ID Photos
+function exportAllIDPhotos() {
+  const data = JSON.parse(localStorage.getItem('biawenData')) || [];
+  if (data.length === 0) {
+    alert('No data available to export ID photos.');
+    return;
+  }
+
+  const recordsWithPhotos = data.filter(record => record.idPhoto && record.idPhoto !== '');
+
+  if (recordsWithPhotos.length === 0) {
+    alert('No ID photos found in the data.');
+    return;
+  }
+
+  // Function to download images sequentially
+  const downloadImagesSequentially = (records, index = 0) => {
+    if (index >= records.length) {
+      alert('All ID photos have been exported.');
+      return;
+    }
+    const record = records[index];
+    const imageDataUrl = record.idPhoto;
+    const fullName = record.fullName || record.idNo || 'ID';
+
+    const sanitizedFullName = fullName.replace(/[^a-z0-9_\-]/gi, '_');
+    const filename = sanitizedFullName + '_ID.jpg';
+
+    const a = document.createElement('a');
+    a.href = imageDataUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // Delay next download to prevent browser blocking
+    setTimeout(() => {
+      downloadImagesSequentially(records, index + 1);
+    }, 500); // 500ms delay, adjust if needed
+  };
+
+  // Start downloading
+  downloadImagesSequentially(recordsWithPhotos);
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+// Form styling section
+
+// 1. Select all input and select elements inside your form-styling form
+document.querySelectorAll('#assessmentForm input, #assessmentForm select').forEach(element => {
+  // Get the corresponding label using 'for' attribute
+  const label = document.querySelector(`label[for="${element.id}"]`);
+
+  // Store default styles to revert back when needed
+  const defaultLabelColor = ''; // You can set your default label color if known
+  const defaultInputBackground = ''; // Default background for input
+  const defaultInputColor = ''; // Default font color for input
+
+  // Event handler function to update styles
+  const updateStyles = () => {
+    if (label) {
+      // Check if the input is empty or has 'select' as value
+      const value = element.value.trim().toLowerCase();
+      if (value === '' || value === 'select') {
+        // Reset styles to default
+        label.style.color = defaultLabelColor;
+        label.style.backgroundColor = '';
+        element.style.backgroundColor = defaultInputBackground;
+        element.style.color = defaultInputColor;
+      } else {
+        // Apply active styles
+        label.style.color = 'green'; // Label text color to green
+        label.style.backgroundColor = ''; // Remove label background color
+        element.style.backgroundColor = 'black'; // Background color to black
+        element.style.color = 'white'; // Font color to white
+      }
+    }
+  };
+
+  // Add event listener for input (for text fields)
+  element.addEventListener('input', updateStyles);
+
+  // For select elements, listen for change
+  if (element.tagName.toLowerCase() === 'select') {
+    element.addEventListener('change', updateStyles);
+  }
+});
+  
+  
+  
+  
+  
+  
+// 10. Export to CSV
+  function exportCSV() {
+  const data = JSON.parse(localStorage.getItem('biawenData')) || [];
+  if (data.length === 0) {
+    alert('No data to export.');
+    return;
+  }
+
+  // Define CSV headers matching your data object keys
+  const headers = [
+    'famNo', 'subFam', 'famID', 'famName', 'firstName', 'surname', 'fullName',
+    'sex', 'dateOfBirth', 'relationship', 'descent', 'origin', 'residence',
+    'province', 'plwd', 'dissability', 'education', 'activity', 'maritialStatus',
+    'comments'
+  ];
+
+  // Create CSV content
+  const csvRows = [];
+
+  // Add headers
+  csvRows.push(headers.join(','));
+
+  // Add data rows
+  data.forEach(item => {
+    const row = headers.map(header => {
+      let cell = item[header] || '';
+      // Escape double quotes
+      if (typeof cell === 'string' && cell.includes('"')) {
+        cell = cell.replace(/"/g, '""');
+      }
+      // Wrap in double quotes if contains comma, quote, or newline
+      if (typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes('\n'))) {
+        cell = `"${cell}"`;
+      }
+      return cell;
+    });
+    csvRows.push(row.join(','));
+  });
+
+  const csvString = csvRows.join('\n');
+
+  // Create a blob and trigger download
+  const blob = new Blob([csvString], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'BiawenData.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      // 10. Function for Generating report
+async function generateSummaryReport() {
+  const data = JSON.parse(localStorage.getItem('biawenData')) || [];
+  if (data.length === 0) {
+    alert('No data available for report.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+  const pageWidth = 210; // A4 width in mm
+  const pageHeight = 297; // A4 height in mm
+  let yOffset = 20;
+
+  // Title
+  pdf.setFontSize(14); // Slightly smaller title for compactness
+  pdf.text('Biawen Demographics Summary', pageWidth / 2, 10, { align: 'center' });
+  yOffset += 8; // Reduced spacing after title
+
+  // Helper functions
+  function getCategoryStats(field) {
+    const counts = {};
+    data.forEach(item => {
+      const value = item[field];
+      if (value) {
+        counts[value] = (counts[value] || 0) + 1;
+      }
+    });
+    return counts;
+  }
+
+  function getAges() {
+    const ages = [];
+    const today = new Date();
+    data.forEach(item => {
+      if (item.dateOfBirth) {
+        const dob = new Date(item.dateOfBirth);
+        if (!isNaN(dob)) {
+          let age = today.getFullYear() - dob.getFullYear();
+          const m = today.getMonth() - dob.getMonth();
+          if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+          ages.push(age);
+        }
+      }
+    });
+    return ages;
+  }
+
+  // Dropdown options with reduced size
+  const dropdownOrders = {
+    'province': [], // fill as needed
+    'education': [
+      'No School', 'EP', 'EP1', 'EP2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6',
+      'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12',
+      'College', 'University'
+    ],
+    'activity': [], // fill as needed
+    'maritialStatus': [], // fill as needed
+    'descent': [], // fill as needed
+    'origin': [], // fill as needed
+    'sex': [], // fill as needed
+    'relationship': [], // fill as needed
+    'plwd': [], // fill as needed
+    'dissability': [], // fill as needed
+  };
+
+  // Draw table with reduced font size and row height, and optional total highlight
+  function drawTable(headers, rows, startX, startY, colWidths, highlightMax = false, totalRowIndex = -1, maxIndex = -1, highlightTotal = false) {
+    const rowHeight = 6; // smaller row height
+    const tableWidth = colWidths.reduce((a, b) => a + b, 0);
+    pdf.setFontSize(8); // smaller font for compactness
+    // Header background
+    pdf.setFillColor(200);
+    let currentX = startX;
+    headers.forEach((header, i) => {
+      pdf.rect(currentX, startY, colWidths[i], rowHeight, 'FD');
+      pdf.setTextColor(0);
+      pdf.text(header, currentX + 1, startY + 4);
+      currentX += colWidths[i];
+    });
+
+    // Row backgrounds
+    rows.forEach((row, rowIndex) => {
+      const y = startY + (rowIndex + 1) * rowHeight;
+      let fillColor = [255, 255, 255];
+      if (rowIndex === totalRowIndex) {
+        fillColor = [211, 211, 211]; // grey for total row
+      } else if (rowIndex === maxIndex && highlightMax) {
+        fillColor = [144, 238, 144]; // light green for max
+      } else if (highlightTotal && row[0] === 'Total') {
+        fillColor = [211, 211, 211]; // grey for total label
+      }
+      pdf.setFillColor(...fillColor);
+      pdf.rect(startX, y, tableWidth, rowHeight, 'F');
+    });
+
+    // Borders and text
+    rows.forEach((row, rowIndex) => {
+      const y = startY + (rowIndex + 1) * rowHeight;
+      let currentX = startX;
+      headers.forEach((header, i) => {
+        pdf.setDrawColor(0);
+        pdf.rect(currentX, y, colWidths[i], rowHeight);
+        pdf.setTextColor(0);
+        pdf.text(row[i], currentX + 1, y + 4);
+        currentX += colWidths[i];
+      });
+    });
+    return startY + (rows.length + 1) * rowHeight + 2; // smaller spacing
+  }
+
+  function addSpacing(space = 2) {
+    yOffset += space;
+    if (yOffset > pageHeight - 20) {
+      pdf.addPage();
+      yOffset = 20;
+    }
+  }
+
+  async function addCategoryTable(title, dataCounts, optionsOrder) {
+    addSpacing(4);
+    if (yOffset + 50 > pageHeight) {
+      pdf.addPage();
+      yOffset = 20;
+    }
+    pdf.setFontSize(12);
+    pdf.setFont(undefined, 'bold');
+    pdf.text(title, 10, yOffset);
+    yOffset += 6;
+
+    const total = Object.values(dataCounts).reduce((a, b) => a + b, 0);
+    const rows = optionsOrder.length > 0
+      ? optionsOrder.map(label => {
+          const count = dataCounts[label] || 0;
+          const percentage = total ? Math.round((count / total) * 100) + '%' : '0%';
+          return [label, count.toString(), percentage];
+        })
+      : Object.keys(dataCounts).map(label => {
+          const count = dataCounts[label];
+          const percentage = total ? Math.round((count / total) * 100) + '%' : '0%';
+          return [label, count.toString(), percentage];
+        });
+
+    const totalCount = Object.values(dataCounts).reduce((a, b) => a + b, 0);
+    const totalPercentage = total ? Math.round((totalCount / total) * 100) + '%' : '0%';
+    rows.push(['Total', totalCount.toString(), totalPercentage]);
+
+    const dataRows = rows.filter(row => row[0] !== 'Total');
+    const maxCount = Math.max(...dataRows.map(row => parseInt(row[1], 10)));
+    const maxIdx = rows.findIndex(row => row[1] !== 'Total' && parseInt(row[1], 10) === maxCount);
+
+    yOffset = drawTable(['Category', 'Count', 'Percentage'], rows, 10, yOffset, [80, 20, 40], true, -1, maxIdx, true);
+  }
+
+  // Generate Education table with full dropdown list
+  if (dropdownOrders['education'].length > 0) {
+    const educationCounts = {};
+    dropdownOrders['education'].forEach(opt => { educationCounts[opt] = 0; });
+    data.forEach(item => {
+      const val = item['education'];
+      if (val && educationCounts.hasOwnProperty(val)) {
+        educationCounts[val]++;
+      }
+    });
+    await addCategoryTable('Education', educationCounts, dropdownOrders['education']);
+  } else {
+    const counts = getCategoryStats('education');
+    await addCategoryTable('Education', counts, Object.keys(counts));
+  }
+
+  // Repeat for other categories with dropdown options
+  if (dropdownOrders['maritialStatus'].length > 0) {
+    const msCounts = {};
+    dropdownOrders['maritialStatus'].forEach(opt => { msCounts[opt] = 0; });
+    data.forEach(item => {
+      const val = item['maritialStatus'];
+      if (val && msCounts.hasOwnProperty(val)) {
+        msCounts[val]++;
+      }
+    });
+    await addCategoryTable('Marital Status', msCounts, dropdownOrders['maritialStatus']);
+  } else {
+    const counts = getCategoryStats('maritialStatus');
+    await addCategoryTable('Marital Status', counts, Object.keys(counts));
+  }
+
+  // For categories without dropdown options, just get stats
+  const provinceCounts = getCategoryStats('province');
+  await addCategoryTable('Province', provinceCounts, Object.keys(provinceCounts));
+
+  const activityCounts = getCategoryStats('activity');
+  await addCategoryTable('Activity', activityCounts, Object.keys(activityCounts));
+
+  const descentCounts = getCategoryStats('descent');
+  await addCategoryTable('Descent', descentCounts, Object.keys(descentCounts));
+
+  const originCounts = getCategoryStats('origin');
+  await addCategoryTable('Origin', originCounts, Object.keys(originCounts));
+
+  const sexCounts = getCategoryStats('sex');
+  await addCategoryTable('Sex', sexCounts, Object.keys(sexCounts));
+
+  const relationshipCounts = getCategoryStats('relationship');
+  await addCategoryTable('Relationship', relationshipCounts, Object.keys(relationshipCounts));
+
+  const plwdCounts = getCategoryStats('plwd');
+  await addCategoryTable('PLWD', plwdCounts, Object.keys(plwdCounts));
+
+  const dissabilityCounts = getCategoryStats('dissability');
+  await addCategoryTable('Dissability', dissabilityCounts, Object.keys(dissabilityCounts));
+
+  // Age distribution
+  const ages = getAges();
+  const ageGroups = {
+    'Toddler (0-3)': 0,
+    'Child (4-12)': 0,
+    'Teenage (13-19)': 0,
+    'Adult (20-64)': 0,
+    'Elderly (65+)': 0
+  };
+  ages.forEach(age => {
+    if (age >= 0 && age <= 3) ageGroups['Toddler (0-3)']++;
+    else if (age >= 4 && age <= 12) ageGroups['Child (4-12)']++;
+    else if (age >= 13 && age <= 19) ageGroups['Teenage (13-19)']++;
+    else if (age >= 20 && age <= 64) ageGroups['Adult (20-64)']++;
+    else if (age >= 65) ageGroups['Elderly (65+)']++;
+  });
+
+  // Add Age Distribution table
+  addSpacing(4);
+  if (yOffset + 50 > pageHeight) {
+    pdf.addPage();
+    yOffset = 20;
+  }
+  pdf.setFontSize(12);
+  pdf.text('Age Distribution', 10, yOffset);
+  yOffset += 6;
+
+  const totalAges = Object.values(ageGroups).reduce((a, b) => a + b, 0);
+  const ageRows = Object.entries(ageGroups).map(([label, count]) => {
+    const percentage = totalAges ? Math.round((count / totalAges) * 100) + '%' : '0%';
+    return [label, count.toString(), percentage];
+  });
+
+  const totalAgeCount = Object.values(ageGroups).reduce((a, b) => a + b, 0);
+  const totalAgePercentage = totalAges ? Math.round((totalAgeCount / totalAges) * 100) + '%' : '0%';
+  ageRows.push(['Total', totalAgeCount.toString(), totalAgePercentage]);
+
+  const agePercentages = ageRows
+    .filter(row => row[0] !== 'Total')
+    .map(row => parseFloat(row[2].replace('%', '')));
+  const maxAgePerc = Math.max(...agePercentages);
+  const maxAgeIdx = ageRows.findIndex(row => row[0] !== 'Total' && parseFloat(row[2].replace('%', '')) === maxAgePerc);
+
+  yOffset = drawTable(['Group', 'Count', 'Percentage'], ageRows, 10, yOffset, [80, 40, 40], true, -1, maxAgeIdx, true);
+
+  // Save PDF
+  pdf.save('Demographics_Summary_Report.pdf');
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+ // Function that handles list of fucntions; export to csv etc.
+function executeSelectedAction() {
+  const select = document.getElementById('actionSelect');
+  const action = select.value;
+
+  if (!action) {
+    alert('Please select an action.');
+    return;
+  }
+
+  switch (action) {
+      
+    case 'exportCSV':
+      exportCSV();
+      break;
+    case 'exportID':
+      exportIDPhoto();
+      break;
+    case 'exportAllID':
+      exportAllIDPhotos();
+      break;
+    case 'generateSummaryReport':
+      generateSummaryReport();
+      break;
+    default:
+      alert('Invalid action selected.');
+  }
+
+  // Reset the dropdown
+  select.selectedIndex = 0;
+}
+  
+  
+  // Refresh function  
+function refreshPage() {
+  location.reload();
+}  
+  
+  
+  
+  
+  
+    
+  
+// Attach event listener for family ID change
+document.getElementById('famID').addEventListener('input', () => {
+  updatePersonID(); // call async function
+});
+  
+  
+
+  
+  
+  
+</script>
+
+
+</html>
